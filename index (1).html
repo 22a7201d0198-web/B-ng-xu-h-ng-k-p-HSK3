@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học Ngữ Pháp: Bổ Ngữ Xu Hướng Kép (复合趋向补语)</title>
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --secondary-color: #f39c12;
+            --v-color: #e74c3c;
+            --dir1-color: #2ecc71;
+            --dir2-color: #9b59b6;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #4a90e2, #67b26f);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            background: #ffffff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #555;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        nav button:hover, nav button.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.8rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #edf2f7;
+            padding-bottom: 0.5rem;
+        }
+
+        /* Formula Box */
+        .formula-box {
+            background: #eebf3f15;
+            border-left: 5px solid var(--secondary-color);
+            padding: 1.2rem;
+            border-radius: 6px;
+            font-size: 1.3rem;
+            text-align: center;
+            margin: 1.5rem 0;
+            font-weight: bold;
+        }
+
+        .tag-v { color: var(--v-color); }
+        .tag-d1 { color: var(--dir1-color); }
+        .tag-d2 { color: var(--dir2-color); }
+
+        .rule-box {
+            background: #eef6ff;
+            border-radius: 8px;
+            padding: 1rem 1.2rem;
+            margin-top: 1rem;
+        }
+
+        .rule-box h4 {
+            color: #2b6cb0;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Direction Cards Grid */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        .dir-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 1.2rem;
+            transition: transform 0.2s, border-color 0.2s;
+            background: #fff;
+        }
+
+        .dir-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary-color);
+        }
+
+        .dir-card h3 {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .speaker-info {
+            font-size: 0.85rem;
+            background: #edf2f7;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            color: #4a5568;
+        }
+
+        .example-list {
+            margin-top: 0.8rem;
+            padding-left: 1.2rem;
+            font-size: 0.95rem;
+        }
+
+        /* Interactive Speaker Animation Visualizer */
+        .visualizer {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            background: #f0f4f8;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            text-align: center;
+        }
+
+        .avatar {
+            font-size: 2.5rem;
+        }
+
+        .arrow-anim {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* Quiz Styling */
+        .quiz-item {
+            border-bottom: 1px solid #edf2f7;
+            padding: 1.2rem 0;
+        }
+
+        .quiz-item:last-child {
+            border-bottom: none;
+        }
+
+        .quiz-q {
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+            font-size: 1.05rem;
+        }
+
+        .quiz-input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 0.6rem 1rem;
+            border: 2px solid #cbd5e0;
+            border-radius: 6px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary-color);
+        }
+
+        .btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: #357abd;
+        }
+
+        .feedback {
+            margin-top: 0.6rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            display: none;
+        }
+
+        .feedback.correct {
+            color: #27ae60;
+            display: block;
+        }
+
+        .feedback.incorrect {
+            color: #c0392b;
+            display: block;
+        }
+
+        .hint {
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            margin-top: 0.3rem;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Bổ Ngữ Xu Hướng Kép (复合趋向补语)</h1>
+        <p>Bí kíp học tiếng Trung trực quan & Dễ hiểu dành cho học sinh</p>
+    </header>
+
+    <nav>
+        <button class="nav-btn active" onclick="switchTab('concept')">1. Khái Niệm & Quy Tắc</button>
+        <button class="nav-btn" onclick="switchTab('classified')">2. Phân Loại Chi Tiết</button>
+        <button class="nav-btn" onclick="switchTab('practice')">3. Luyện Tập Tương Tác</button>
+    </nav>
+
+    <div class="container">
+
+        <!-- TAB 1: KHÁI NIỆM & QUY TẮC -->
+        <div id="concept" class="tab-content active">
+            <div class="card">
+                <h2>I. Khái Niệm Bổ Ngữ Xu Hướng Kép</h2>
+                <p>Diễn tả <strong>hướng di chuyển</strong> đồng thời thể hiện <strong>kết quả của hành động</strong> so với vị trí của người nói.</p>
+
+                <div class="formula-box">
+                    <span class="tag-v">Động từ (V)</span> + 
+                    <span class="tag-d1">(上 / 下 / 进 / 出 / 回 / 过 / 起)</span> + 
+                    <span class="tag-d2">(来 / 去)</span>
+                </div>
+
+                <div class="visualizer">
+                    <div>
+                        <div class="avatar">🧍‍♂️</div>
+                        <small>Người nói</small>
+                    </div>
+                    <div class="arrow-anim"> ⬅️ (来 - Về phía người nói) </div>
+                    <div class="arrow-anim"> (去 - Xa người nói) ➡️ </div>
+                    <div>
+                        <div class="avatar">🏃‍♀️</div>
+                        <small>Hành động</small>
+                    </div>
+                </div>
+
+                <div class="rule-box">
+                    <h4>💡 Bí Kíp Nhớ Nhanh Vị Trí Của Tân Ngữ (Object):</h4>
+                    <ul>
+                        <li>📍 <strong>Tân ngữ chỉ NƠI CHỐN:</strong> Bắt buộc đứng <u>TRƯỚC</u> 来/去.
+                            <br><em>Ví dụ:</em> 进<strong>教室</strong>来 (Vào trong lớp học - Người nói ở trong lớp).
+                        </li>
+                        <br>
+                        <li>📦 <strong>Tân ngữ chỉ VẬT/SỰ VẬT:</strong> Có thể đứng <u>TRƯỚC hoặc SAU</u> 来/去 đều được.
+                            <br><em>Ví dụ:</em> 拿出一<strong>本书</strong>来 / 拿出<strong>来</strong>一本书 (Lấy ra một quyển sách).
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: PHÂN LOẠI CHI TIẾT -->
+        <div id="classified" class="tab-content">
+            <div class="card">
+                <h2>II. 7 Nhóm Bổ Ngữ Xu Hướng Kép</h2>
+
+                <div class="grid-2">
+                    <!-- 1. 进 -->
+                    <div class="dir-card">
+                        <h3>1. 进来 / 进去 <span class="speaker-info">Vào trong</span></h3>
+                        <p><strong>• 进来:</strong> Vào đây (Hướng về phía người nói - Người nói ở TRONG).</p>
+                        <p><strong>• 进去:</strong> Vào đó (Xa người nói - Người nói ở NGOÀI).</p>
+                        <ul class="example-list">
+                            <li>他走进来。(Anh ấy đi vào đây)</li>
+                            <li>他跑进去。(Anh ấy chạy vào trong)</li>
+                        </ul>
+                    </div>
+
+                    <!-- 2. 出 -->
+                    <div class="dir-card">
+                        <h3>2. 出来 / 出去 <span class="speaker-info">Ra ngoài</span></h3>
+                        <p><strong>• 出来:</strong> Ra đây (Người nói ở NGOÀI).</p>
+                        <p><strong>• 出去:</strong> Ra ngoài (Người nói ở TRONG).</p>
+                        <p><small>Cấu trúc: 从......V + 出来/出去</small></p>
+                        <ul class="example-list">
+                            <li>他走出来。(Anh ấy đi ra đây)</li>
+                            <li>小狗跑出去。(Chú chó nhỏ chạy ra ngoài)</li>
+                        </ul>
+                    </div>
+
+                    <!-- 3. 上 -->
+                    <div class="dir-card">
+                        <h3>3. 上来 / 上去 <span class="speaker-info">Hướng lên</span></h3>
+                        <p><strong>• 上来:</strong> Lên đây (Người nói ở TRÊN).</p>
+                        <p><strong>• 上去:</strong> Lên đó (Người nói ở DƯỚI).</p>
+                        <ul class="example-list">
+                            <li>他走上来。(Anh ấy đi lên đây)</li>
+                            <li>他爬上去。(Anh ấy leo lên đó)</li>
+                        </ul>
+                    </div>
+
+                    <!-- 4. 下 -->
+                    <div class="dir-card">
+                        <h3>4. 下来 / 下去 <span class="speaker-info">Hướng xuống</span></h3>
+                        <p><strong>• 下来:</strong> Xuống đây (Người nói ở DƯỚI).</p>
+                        <p><strong>• 下去:</strong> Xuống đó (Người nói ở TRÊN).</p>
+                        <ul class="example-list">
+                            <li>他走下来。(Anh ấy đi xuống đây)</li>
+                            <li>他跳下去。(Anh ấy nhảy xuống đó)</li>
+                        </ul>
+                    </div>
+
+                    <!-- 5. 回 -->
+                    <div class="dir-card">
+                        <h3>5. 回来 / 回去 <span class="speaker-info">Quay về</span></h3>
+                        <p><strong>• 回来:</strong> Trở về đây (Người nói ở điểm đến/nhà).</p>
+                        <p><strong>• 回去:</strong> Trở về đó (Người nói xa điểm đến).</p>
+                        <ul class="example-list">
+                            <li>我回来了。(Tôi về rồi đây)</li>
+                            <li>他回去了。(Anh ấy quay về rồi)</li>
+                        </ul>
+                    </div>
+
+                    <!-- 6. 过 -->
+                    <div class="dir-card">
+                        <h3>6. 过来 / 过去 <span class="speaker-info">Băng qua / Qua</span></h3>
+                        <p><strong>• 过来:</strong> Qua đây (Hướng lại gần người nói).</p>
+                        <p><strong>• 过去:</strong> Qua đó (Hướng xa người nói).</p>
+                        <ul class="example-list">
+                            <li>他走过来。(Anh ấy đi qua đây)</li>
+                            <li>他跑过去。(Anh ấy chạy qua đó)</li>
+                        </ul>
+                    </div>
+
+                    <!-- 7. 起 -->
+                    <div class="dir-card" style="grid-column: 1 / -1;">
+                        <h3>7. 起来 <span class="speaker-info">Bắt đầu / Hướng lên</span></h3>
+                        <p>Bắt đầu bộc phát hành động hoặc nâng lên/đứng lên.</p>
+                        <ul class="example-list">
+                            <li>他站起来。(Anh ấy đứng lên)</li>
+                            <li>大家笑起来。(Mọi người cười ồ lên)</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: LUYỆN TẬP TƯƠNG TÁC -->
+        <div id="practice" class="tab-content">
+            <div class="card">
+                <h2>III. Bài Tập Thử Thách (Dịch Việt - Trung)</h2>
+                <p>Hãy nhập câu chữ Hán tương ứng. Nhấn <strong>"Kiem Tra"</strong> để xem đáp án chi tiết!</p>
+                <br>
+
+                <div id="quiz-container">
+                    <!-- Dynamic quiz items rendered by JS -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Tab Switcher Function
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Quiz Data
+        const quizData = [
+            {
+                q: "1. Anh ấy đi vào đây (Gợi ý: người kể ở trong phòng)",
+                a: ["他走进来。", "他走进来"],
+                hint: "Động từ đi: 走 | Hướng: 进来"
+            },
+            {
+                q: "2. Con mèo chạy vào trong (Gợi ý: người kể ở ngoài phòng)",
+                a: ["猫跑进去。", "猫跑进去", "小猫跑进去。", "小猫跑进去"],
+                hint: "Động từ chạy: 跑 | Hướng: 进去"
+            },
+            {
+                q: "3. Anh ấy từ trong lớp học đi ra (Gợi ý: người nói ở ngoài)",
+                a: ["他从教室里走出来。", "他从教室走出来。","他从教室里走出来", "他从教室走出来"],
+                hint: "Cấu trúc: 从 + 教室(里) + 走出来"
+            },
+            {
+                q: "4. Mọi người cười lên",
+                a: ["大家笑起来。", "大家笑起来"],
+                hint: "Mọi người: 大家 | Cười: 笑 | Bổ ngữ: 起来"
+            },
+            {
+                q: "5. Anh ấy nhảy xuống đó (Gợi ý: người nói ở trên)",
+                a: ["他跳下去。", "他跳下去"],
+                hint: "Nhảy: 跳 | Xuống đó (xa người nói): 下去"
+            },
+            {
+                q: "6. Anh ấy đứng lên",
+                a: ["他站起来。", "他站起来"],
+                hint: "Đứng: 站 | Bổ ngữ: 起来"
+            },
+            {
+                q: "7. Bạn qua đây đi (Gợi ý: hướng lại gần người nói)",
+                a: ["你过来吧。", "你过来吧", "你过来。", "你过来"],
+                hint: "Qua đây: 过来"
+            }
+        ];
+
+        // Render Quiz
+        const quizContainer = document.getElementById('quiz-container');
+        quizData.forEach((item, index) => {
+            const quizHtml = `
+                <div class="quiz-item">
+                    <div class="quiz-q">${item.q}</div>
+                    <div class="quiz-input-group">
+                        <input type="text" id="input-${index}" placeholder="Nhập câu tiếng Trung...">
+                        <button class="btn" onclick="checkAnswer(${index})">Kiểm tra</button>
+                    </div>
+                    <span class="hint">Gợi ý: ${item.hint}</span>
+                    <div id="feedback-${index}" class="feedback"></div>
+                </div>
+            `;
+            quizContainer.innerHTML += quizHtml;
+        });
+
+        // Check Answer Function
+        function checkAnswer(index) {
+            const userAns = document.getElementById(`input-${index}`).value.trim();
+            const feedbackEl = document.getElementById(`feedback-${index}`);
+            const correctAnswers = quizData[index].a;
+
+            if (correctAnswers.includes(userAns)) {
+                feedbackEl.className = "feedback correct";
+                feedbackEl.innerHTML = "🎉 Chính xác! Đáp án: " + correctAnswers[0];
+            } else {
+                feedbackEl.className = "feedback incorrect";
+                feedbackEl.innerHTML = "❌ Chưa đúng rồi. Đáp án chuẩn: " + correctAnswers[0];
+            }
+        }
+    </script>
+</body>
+</html>
